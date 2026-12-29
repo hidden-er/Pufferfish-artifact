@@ -1,0 +1,16 @@
+{
+  "transfers_per_task": 256,
+  "chain_depths": [
+    1
+  ],
+  "layouts": [
+    "clustered",
+    "mixed",
+    "scattered"
+  ],
+  "samples": 7,
+  "warmups": 2,
+  "link_bps": 1000000000,
+  "propagation_ns": 20000000,
+  "storage_link_bps": 25000000000
+}

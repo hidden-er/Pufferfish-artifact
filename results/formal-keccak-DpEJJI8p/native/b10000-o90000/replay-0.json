@@ -1,0 +1,42 @@
+{
+  "Blocks": [
+    {
+      "Height": 4,
+      "StartNS": 1798520662212101480,
+      "EncodedBytes": 86377
+    },
+    {
+      "Height": 5,
+      "StartNS": 1798520662509427100,
+      "EncodedBytes": 1498509
+    },
+    {
+      "Height": 6,
+      "StartNS": 1798520663351437182,
+      "EncodedBytes": 1502419
+    },
+    {
+      "Height": 7,
+      "StartNS": 1798520663824833347,
+      "EncodedBytes": 1503429
+    },
+    {
+      "Height": 8,
+      "StartNS": 1798520664278357202,
+      "EncodedBytes": 1502684
+    },
+    {
+      "Height": 9,
+      "StartNS": 1798520664768782576,
+      "EncodedBytes": 1504446
+    },
+    {
+      "Height": 10,
+      "StartNS": 1798520665337970287,
+      "EncodedBytes": 1416160
+    }
+  ],
+  "Transactions": 60000,
+  "Accounts": 22275,
+  "InputOrderChecked": true
+}

@@ -1,0 +1,6 @@
+out/
+data/block-emulator/
+data/.pf-download-*/
+__pycache__/
+*.py[cod]
+.DS_Store

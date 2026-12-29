@@ -1,0 +1,139 @@
+--- a/stream_sim.go
++++ b/stream_sim.go
+@@ -32,6 +32,7 @@
+ 	PauseHandoffNS                  int64  `json:",omitempty"`
+ 	VoterArchives                   bool   `json:",omitempty"`
+ 	PrepareAfterCommit              bool   `json:",omitempty"`
++	FullReportEdges                 bool   `json:",omitempty"`
+ 	PrecomputedPlan                 bool   `json:",omitempty"`
+ 	LedgerHashOrder                 bool   `json:",omitempty"`
+ 	NativeChain                     bool   `json:",omitempty"`
+@@ -62,6 +63,11 @@
+ 	SameSlotRelease                    bool
+ 	CPUFactor                          float64
+ }
++
++func (s *loadSim) fullReportEdges() bool {
++	return s.cfg.FullReportEdges || s.cfg.Grouping == "components" || s.cfg.Grouping == "equal"
++}
++
+ type loadWindow struct {
+ 	pgProofs                                      [committees]*pgOpening
+ 	rejected                                      []int
+--- a/stream_grouping.go
++++ b/stream_grouping.go
+@@ -493,6 +493,7 @@
+ 	}
+ 	evaluate := func(policy string, tasks []loadTask) {
+ 		stats := planStats{Policy: policy, Capacity: capacity, Longest: d.longest}
++		stats.FullReportEdges = s.cfg.FullReportEdges
+ 		d.link(tasks, &stats)
+ 		s.placeBoundaries(tasks, a, &stats)
+ 		var load [committees]int
+--- a/adaptive.go
++++ b/adaptive.go
+@@ -318,10 +318,37 @@
+ 	incomingHashBytes, outgoingHashBytes int
+ }
+ 
++// A leader collects votes before sending a full signed report. Charge the
++// base header once per receiving edge. Producer hashing and receiver quorum
++// verification are already charged by prefixEvaluator.
++func (s *loadSim) fullReportVersionCosts(tasks []loadTask) []versionCost {
++	edges := make([]versionCost, len(tasks))
++	prop := float64(s.cfg.PropagationNS)
++	for i := range tasks {
++		t := &tasks[i]
++		if len(t.succ) == 0 {
++			continue
++		}
++		header := 140 + 32*len(t.preds) + (4+2*versionBytes)*len(t.ids)
++		reportBytes := header + quorum*65
++		cumBytes := 0
++		for _, g := range t.succ {
++			edges[g].incomingHashBytes += header
++			cumBytes += members * reportBytes
++			delay := 2*prop + float64(quorum)*s.service["verify_vote"][s.cfg.Cost] + wireNS(cumBytes, s.cfg.LinkBPS)
++			edges[g].delays = append(edges[g].delays, delay)
++		}
++	}
++	return edges
++}
++
+ // makeReport hashes every outgoing projection and the commitment vector once.
+ // Each receiver checks its own opening and the entire vector. Both costs are
+ // invariant across cuts. Only the designated sender serializes the openings.
+ func (s *loadSim) versionCosts(tasks []loadTask) []versionCost {
++	if s.cfg.FullReportEdges {
++		return s.fullReportVersionCosts(tasks)
++	}
+ 	edges := make([]versionCost, len(tasks))
+ 	for i, t := range tasks {
+ 		vector := 32 * (1 + len(t.succ))
+--- a/stream_dispatch.go
++++ b/stream_dispatch.go
+@@ -78,7 +78,7 @@
+ 					return
+ 				}
+ 				canonical.origin, canonical.sigs = leader, voters
+-				if s.cfg.Grouping == "components" {
++				if s.fullReportEdges() {
+ 					// No edge commitments. The producer must first assemble a
+ 					// certificate for the entire report. Send once per receiver.
+ 					for _, child := range t.succ {
+@@ -104,7 +104,7 @@
+ 			sent bool
+ 		}
+ 		var inboxes [][members]inbox
+-		if s.cfg.Grouping != "components" {
++		if !s.fullReportEdges() {
+ 			inboxes = make([][members]inbox, len(t.succ))
+ 		}
+ 		project := func(pid int, o *signedTaskOutput, sig []byte) {
+@@ -156,7 +156,7 @@
+ 				sig := ed25519.Sign(s.keys[pid], state.verifier.Vote(o.id, false))
+ 				ns := s.measured(at)
+ 				s.work(pid, "execute_and_sign", ns, func() {
+-					if s.cfg.Grouping != "components" {
++					if !s.fullReportEdges() {
+ 						project(pid, o, sig)
+ 					}
+ 					s.send("Vote", pid, leader, len(sig)+len(o.id), func() { vote(pid, o, sig) })
+@@ -257,7 +257,7 @@
+ 		o.header = appendVersion(o.header, tx.to, b)
+ 	}
+ 	nLeaves := o.appendMaterial(&t.boundary, values, old, base.leaves)
+-	if s.cfg.Grouping == "components" {
++	if s.fullReportEdges() {
+ 		o.id = keccak256(o.header)
+ 		return o, nLeaves, len(o.header) + len(o.material)
+ 	}
+--- a/stream_certified.go
++++ b/stream_certified.go
+@@ -248,10 +248,16 @@
+ 	s.dispatchGraph(w, tasks, queueBoundary, func(g int, o *signedTaskOutput, v takeover.Verifier) {
+ 		t := &tasks[g]
+ 		validate := func() (checkedTask, int) {
+-			if s.cfg.Grouping == "components" {
++			if s.cfg.Grouping != "" && s.fullReportEdges() {
+ 				return checkFullReport(o.header, o.sigs, v, w, g, t, root, s.input)
+ 			}
+ 			decoded := decodeTaskReport(o.header, w, g, t, root, o.id, s.input, true)
++			if s.cfg.Grouping == "" && s.cfg.FullReportEdges {
++				if keccak256(o.header) != o.id || !v.Verify(o.id, o.sigs, nil) {
++					panic("invalid full task certificate")
++				}
++				return decoded, len(o.header)
++			}
+ 			_, id, hashed := commitReport(t, o.header, decoded.values, false)
+ 			if id != o.id || !v.Verify(id, o.sigs, nil) {
+ 				panic("invalid full task certificate")
+@@ -451,7 +457,7 @@
+ // fix the version slots, so predecessor IDs and cut roots suffice on the wire.
+ func (s *loadSim) encodeTaskPlan(tasks []loadTask) []byte {
+ 	data := []byte("pufferfish/plan/v1")
+-	if s.cfg.Grouping == "components" {
++	if s.fullReportEdges() {
+ 		data = []byte("pufferfish/plan/r1")
+ 	}
+ 	for _, n := range []int64{int64(s.cfg.TaskCapacity), int64(s.staged.leaves), s.cfg.LinkBPS, s.cfg.StorageBPS, s.cfg.PropagationNS} {

@@ -1,0 +1,321 @@
+{
+  "ChainedWindows": true,
+  "Config": {
+    "storage_link_bps": 25000000000,
+    "transfers_per_task": 256,
+    "chain_depths": [
+      1
+    ],
+    "layouts": [
+      "clustered",
+      "mixed",
+      "scattered"
+    ],
+    "Samples": 7,
+    "Warmups": 2,
+    "link_bps": 1000000000,
+    "propagation_ns": 20000000
+  },
+  "Calibration": {
+    "algorithm": "Keccak-256",
+    "leaf_ns_per_call": 924.51452,
+    "parent_ns_per_call": 646.87548,
+    "packet_ns_per_call_by_material_bytes": {
+      "0": 695.4985692398732,
+      "11296": 22906.191891891893,
+      "16603": 33464.5703125,
+      "16635": 33745.6328125,
+      "192": 737.0593813988577,
+      "2048": 4626.958291956306,
+      "20487": 40935.5546875,
+      "22560": 45787.53125,
+      "2560": 5761.874381188119,
+      "30176": 60371.86328125,
+      "30208": 60417.5234375,
+      "30240": 60314.91015625,
+      "30304": 60722.5546875,
+      "30336": 60611.6875,
+      "30368": 60735.33984375,
+      "5120": 10776.637146371464,
+      "589": 1553.3755199049317,
+      "64": 464.6654828383841,
+      "65536": 130388.37109375,
+      "7792": 16007.618691588785,
+      "89200": 177519.125,
+      "92923": 184193.796875
+    }
+  },
+  "TxIDHashNS": 675.21684,
+  "Groups": [
+    {
+      "Layout": "clustered",
+      "Protocol": "ours",
+      "TotalMS": {
+        "p50": 360.340586,
+        "p95": 361.1217409
+      },
+      "PhasesMS": {
+        "availability": {
+          "p50": 45.680987,
+          "p95": 45.9629802
+        },
+        "dispatch_order": {
+          "p50": 20.36224,
+          "p95": 20.36224
+        },
+        "execute_to_publication": {
+          "p50": 225.4983,
+          "p95": 226.4869068
+        },
+        "order_input": {
+          "p50": 68.507057,
+          "p95": 68.7627496
+        }
+      }
+    },
+    {
+      "Layout": "clustered",
+      "Protocol": "Porygon",
+      "TotalMS": {
+        "p50": 438.61045,
+        "p95": 443.6666075
+      },
+      "PhasesMS": {
+        "availability": {
+          "p50": 45.68159,
+          "p95": 47.6731975
+        },
+        "confirm_persist_publish": {
+          "p50": 85.823218,
+          "p95": 85.9358582
+        },
+        "confirm_update_list": {
+          "p50": 69.946011,
+          "p95": 70.1716208
+        },
+        "dispatch_order": {
+          "p50": 20.36224,
+          "p95": 20.36224
+        },
+        "execute_return_kv": {
+          "p50": 94.337974,
+          "p95": 99.3501586
+        },
+        "order_input": {
+          "p50": 68.416843,
+          "p95": 68.6307252
+        },
+        "owner_processing_and_coordination": {
+          "p50": 49.266233,
+          "p95": 49.338224499999995
+        },
+        "route_or_split": {
+          "p50": 4.359663,
+          "p95": 4.3962015999999995
+        }
+      }
+    },
+    {
+      "Layout": "clustered",
+      "Protocol": "Folium",
+      "TotalMS": {
+        "p50": 273.324039,
+        "p95": 279.6521495
+      },
+      "PhasesMS": {
+        "confirm_persist_publish": {
+          "p50": 94.426273,
+          "p95": 95.2496395
+        },
+        "owner_processing_and_coordination": {
+          "p50": 177.043931,
+          "p95": 180.8554666
+        },
+        "route_or_split": {
+          "p50": 2.65871,
+          "p95": 3.868412099999999
+        }
+      }
+    },
+    {
+      "Layout": "mixed",
+      "Protocol": "ours",
+      "TotalMS": {
+        "p50": 366.397925,
+        "p95": 367.2648164
+      },
+      "PhasesMS": {
+        "availability": {
+          "p50": 45.668255,
+          "p95": 45.8925384
+        },
+        "dispatch_order": {
+          "p50": 20.36224,
+          "p95": 20.36224
+        },
+        "execute_to_publication": {
+          "p50": 231.633826,
+          "p95": 232.8149645
+        },
+        "order_input": {
+          "p50": 68.524151,
+          "p95": 68.7195392
+        }
+      }
+    },
+    {
+      "Layout": "mixed",
+      "Protocol": "Porygon",
+      "TotalMS": {
+        "p50": 439.17133,
+        "p95": 487.71848969999996
+      },
+      "PhasesMS": {
+        "availability": {
+          "p50": 45.709309,
+          "p95": 46.0400362
+        },
+        "confirm_persist_publish": {
+          "p50": 85.831234,
+          "p95": 134.59526189999994
+        },
+        "confirm_update_list": {
+          "p50": 70.115865,
+          "p95": 70.6071138
+        },
+        "dispatch_order": {
+          "p50": 20.36224,
+          "p95": 20.36224
+        },
+        "execute_return_kv": {
+          "p50": 94.378848,
+          "p95": 95.4554987
+        },
+        "order_input": {
+          "p50": 68.460252,
+          "p95": 69.1495549
+        },
+        "owner_processing_and_coordination": {
+          "p50": 49.274638,
+          "p95": 49.3352388
+        },
+        "route_or_split": {
+          "p50": 4.344017,
+          "p95": 4.886008299999999
+        }
+      }
+    },
+    {
+      "Layout": "mixed",
+      "Protocol": "Folium",
+      "TotalMS": {
+        "p50": 273.689484,
+        "p95": 278.9824787
+      },
+      "PhasesMS": {
+        "confirm_persist_publish": {
+          "p50": 94.644118,
+          "p95": 95.2755056
+        },
+        "owner_processing_and_coordination": {
+          "p50": 176.547872,
+          "p95": 181.89038699999998
+        },
+        "route_or_split": {
+          "p50": 2.645476,
+          "p95": 2.7090384
+        }
+      }
+    },
+    {
+      "Layout": "scattered",
+      "Protocol": "ours",
+      "TotalMS": {
+        "p50": 364.443189,
+        "p95": 365.7188944
+      },
+      "PhasesMS": {
+        "availability": {
+          "p50": 45.691326,
+          "p95": 46.0958665
+        },
+        "dispatch_order": {
+          "p50": 20.36224,
+          "p95": 20.36224
+        },
+        "execute_to_publication": {
+          "p50": 229.661856,
+          "p95": 231.1038711
+        },
+        "order_input": {
+          "p50": 68.51614,
+          "p95": 68.72967129999999
+        }
+      }
+    },
+    {
+      "Layout": "scattered",
+      "Protocol": "Porygon",
+      "TotalMS": {
+        "p50": 438.511317,
+        "p95": 439.3497123
+      },
+      "PhasesMS": {
+        "availability": {
+          "p50": 45.809972,
+          "p95": 46.0588681
+        },
+        "confirm_persist_publish": {
+          "p50": 85.842526,
+          "p95": 86.3138024
+        },
+        "confirm_update_list": {
+          "p50": 69.953114,
+          "p95": 69.9876391
+        },
+        "dispatch_order": {
+          "p50": 20.36224,
+          "p95": 20.36224
+        },
+        "execute_return_kv": {
+          "p50": 94.492258,
+          "p95": 94.7428475
+        },
+        "order_input": {
+          "p50": 68.496637,
+          "p95": 68.8687454
+        },
+        "owner_processing_and_coordination": {
+          "p50": 49.258704,
+          "p95": 49.5446464
+        },
+        "route_or_split": {
+          "p50": 4.34567,
+          "p95": 4.4229192
+        }
+      }
+    },
+    {
+      "Layout": "scattered",
+      "Protocol": "Folium",
+      "TotalMS": {
+        "p50": 274.991417,
+        "p95": 277.200243
+      },
+      "PhasesMS": {
+        "confirm_persist_publish": {
+          "p50": 94.975885,
+          "p95": 96.6230111
+        },
+        "owner_processing_and_coordination": {
+          "p50": 176.390917,
+          "p95": 179.523873
+        },
+        "route_or_split": {
+          "p50": 2.632073,
+          "p95": 2.7114625
+        }
+      }
+    }
+  ]
+}

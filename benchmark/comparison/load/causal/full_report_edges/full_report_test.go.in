@@ -1,0 +1,49 @@
+package main
+
+import (
+	"math/big"
+	"slices"
+	"testing"
+)
+
+func TestFullReportEdgePricing(t *testing.T) {
+	s := loadSim{cfg: loadConfig{FullReportEdges: true, LinkBPS: 1e9, PropagationNS: 20e6, Cost: "p50"},
+		service: map[string]map[string]float64{"verify_vote": {"p50": 35000}}}
+	tasks := []loadTask{
+		{ids: []int{0, 1}, succ: []int{1, 2}},
+		{ids: []int{2}, preds: []int{0}, succ: []int{2}},
+		{ids: []int{3}, preds: []int{0, 1}},
+		{ids: []int{4}},
+	}
+	costs := s.versionCosts(tasks)
+	delay := func(header, n int) float64 {
+		return 40e6 + quorum*35000 + float64(n*members*(header+65*quorum))*8
+	}
+	a, b := 140+2*52, 140+32+52
+	want := [][]float64{nil, {delay(a, 1)}, {delay(a, 2), delay(b, 1)}, nil}
+	for i, c := range costs {
+		if c.outgoingHashBytes != 0 || c.incomingHashBytes != []int{0, a, a + b, 0}[i] || !slices.Equal(c.delays, want[i]) {
+			t.Fatalf("task %d: %+v", i, c)
+		}
+	}
+}
+
+func TestFullReportEdgeSigning(t *testing.T) {
+	ledger := newLoadLedger([]loadAccount{{big.NewInt(30), 0}, {big.NewInt(45), 0}})
+	s := loadSim{cfg: loadConfig{FullReportEdges: true}, committed: ledger, input: &loadInput{tx: []loadTx{
+		{from: 0, to: 1, amount: big.NewInt(2)}, {from: 1, to: 0, amount: big.NewInt(5)},
+	}}}
+	w := loadWindow{ids: []int{0, 1}}
+	task := loadTask{ids: w.ids, succ: []int{1}, exports: map[int][]int{1: {1}}}
+	keys, wire := snapshotBundle(ledger, map[int]bool{0: true, 1: true})
+	for _, send := range []bool{true, false} {
+		o, _, hashed := s.computeTask(&w, 0, &task, keys, wire, ledger.nodes[1], nil, send)
+		if hashed != len(o.header)+len(o.material) || o.id != keccak256(o.header) || o.report.commitments != nil || o.report.versions != nil {
+			t.Fatal("expected only the full report and material")
+		}
+		decoded := decodeTaskReport(o.header, &w, 0, &task, ledger.nodes[1], o.id, s.input, true)
+		if decoded.values[0].balance.Int64() != 33 || decoded.values[1].balance.Int64() != 42 {
+			t.Fatal("invalid final values")
+		}
+	}
+}

@@ -1,0 +1,34 @@
+{
+  "original": [
+    "TestDirectedSchedulesPreserveVersions",
+    "TestOrderedPlanNoticeBindsInputAndAssignment",
+    "TestVersionLinkOnlyOpensRequestedKeys",
+    "TestTaskPrefixes",
+    "TestFixedVersionRecord",
+    "TestProjectionCostMatchesHashedMessages",
+    "TestMaterialCostIsolatedFromVersionLink",
+    "TestWholeComponentCompetesWithCuts",
+    "TestBranchCutCompetesAtWindowCapacity",
+    "TestPlanScratchIsRolePrivate",
+    "TestIncrementalPrefixScore",
+    "TestStreamedCertification",
+    "TestCertifiedStorageAndNotices"
+  ],
+  "patched": [
+    "TestFullReportEdgePricing",
+    "TestFullReportEdgeSigning",
+    "TestDirectedSchedulesPreserveVersions",
+    "TestOrderedPlanNoticeBindsInputAndAssignment",
+    "TestVersionLinkOnlyOpensRequestedKeys",
+    "TestTaskPrefixes",
+    "TestFixedVersionRecord",
+    "TestProjectionCostMatchesHashedMessages",
+    "TestMaterialCostIsolatedFromVersionLink",
+    "TestWholeComponentCompetesWithCuts",
+    "TestBranchCutCompetesAtWindowCapacity",
+    "TestPlanScratchIsRolePrivate",
+    "TestIncrementalPrefixScore",
+    "TestStreamedCertification",
+    "TestCertifiedStorageAndNotices"
+  ]
+}

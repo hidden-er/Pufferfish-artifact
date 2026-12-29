@@ -1,0 +1,75 @@
+--- a/stream_grouping.go
++++ b/stream_grouping.go
+@@ -464,4 +464,7 @@
+ 	a := &s.planning[role]
+ 	a.prepare(len(w.ids), s.staged.leaves, len(s.input.tx))
++	if s.cfg.Grouping == "equal" {
++		return s.equalTasks(w, a)
++	}
+ 	d := a.declaredDAG(s.input, w.ids)
+ 	blocks := a.components(w.ids, d.prev)
+--- a/stream_certified.go
++++ b/stream_certified.go
+@@ -249,5 +249,5 @@
+ 		t := &tasks[g]
+ 		validate := func() (checkedTask, int) {
+-			if s.cfg.Grouping == "components" {
++			if s.cfg.fullReportPolicy() {
+ 				return checkFullReport(o.header, o.sigs, v, w, g, t, root, s.input)
+ 			}
+@@ -452,5 +452,5 @@
+ func (s *loadSim) encodeTaskPlan(tasks []loadTask) []byte {
+ 	data := []byte("pufferfish/plan/v1")
+-	if s.cfg.Grouping == "components" {
++	if s.cfg.fullReportPolicy() {
+ 		data = []byte("pufferfish/plan/r1")
+ 	}
+--- a/stream_dispatch.go
++++ b/stream_dispatch.go
+@@ -79,5 +79,5 @@
+ 				}
+ 				canonical.origin, canonical.sigs = leader, voters
+-				if s.cfg.Grouping == "components" {
++				if s.cfg.fullReportPolicy() {
+ 					// No edge commitments. The producer must first assemble a
+ 					// certificate for the entire report. Send once per receiver.
+@@ -105,5 +105,5 @@
+ 		}
+ 		var inboxes [][members]inbox
+-		if s.cfg.Grouping != "components" {
++		if !s.cfg.fullReportPolicy() {
+ 			inboxes = make([][members]inbox, len(t.succ))
+ 		}
+@@ -157,5 +157,5 @@
+ 				ns := s.measured(at)
+ 				s.work(pid, "execute_and_sign", ns, func() {
+-					if s.cfg.Grouping != "components" {
++					if !s.cfg.fullReportPolicy() {
+ 						project(pid, o, sig)
+ 					}
+@@ -258,5 +258,5 @@
+ 	}
+ 	nLeaves := o.appendMaterial(&t.boundary, values, old, base.leaves)
+-	if s.cfg.Grouping == "components" {
++	if s.cfg.fullReportPolicy() {
+ 		o.id = keccak256(o.header)
+ 		return o, nLeaves, len(o.header) + len(o.material)
+--- a/stream_experiment.go
++++ b/stream_experiment.go
+@@ -570,5 +570,5 @@
+ 			return fmt.Errorf("causal comparison requires a bounded task plan, serial Folium proposals and a common publication endpoint")
+ 		}
+-		if c.SlotPeriodNS < 0 || (c.NonceRoutePrefix && (c.CrossPercent == nil || !c.SenderNonce || c.NonceHeadOnly)) || !c.validCrossMix() || (c.NonceHeadOnly && !c.SenderNonce) || (c.Grouping != "" && c.Grouping != "components") || c.RetryDelayNS < 0 || (c.RetryCapNS != 0 && (c.RetryDelayNS == 0 || c.RetryCapNS < c.RetryDelayNS)) || c.CPUFactor <= 0 || c.SealNS < 0 || c.Total < 1 || c.Rate < 1 || c.Batch < 1 || c.Inflight < 1 || c.LinkBPS <= 0 || c.StorageBPS <= 0 || c.PropagationNS < 0 || c.Offset < 0 || (c.Cost != "p25" && c.Cost != "p50" && c.Cost != "p75") || (c.Retry != "retry" && c.Retry != "once") {
++		if c.SlotPeriodNS < 0 || (c.NonceRoutePrefix && (c.CrossPercent == nil || !c.SenderNonce || c.NonceHeadOnly)) || !c.validCrossMix() || (c.NonceHeadOnly && !c.SenderNonce) || (c.Grouping != "" && !c.fullReportPolicy()) || c.RetryDelayNS < 0 || (c.RetryCapNS != 0 && (c.RetryDelayNS == 0 || c.RetryCapNS < c.RetryDelayNS)) || c.CPUFactor <= 0 || c.SealNS < 0 || c.Total < 1 || c.Rate < 1 || c.Batch < 1 || c.Inflight < 1 || c.LinkBPS <= 0 || c.StorageBPS <= 0 || c.PropagationNS < 0 || c.Offset < 0 || (c.Cost != "p25" && c.Cost != "p50" && c.Cost != "p75") || (c.Retry != "retry" && c.Retry != "once") {
+ 			return fmt.Errorf("invalid scenario %d", index)
+ 		}
+@@ -585,5 +585,8 @@
+ 		}
+ 		protocols := []string{"ours", "Porygon", "Folium"}
+-		if c.Grouping == "components" {
++		if c.Grouping == "equal" && !c.Causal {
++			return fmt.Errorf("equal assignment requires the causal execution path")
++		}
++		if c.fullReportPolicy() {
+ 			protocols = protocols[:1]
+ 		} else if !c.Causal && (c.RetryDelayNS > 0 || (c.CrossPercent != nil && (c.NonceRoutePrefix || c.NonceHeadOnly))) {

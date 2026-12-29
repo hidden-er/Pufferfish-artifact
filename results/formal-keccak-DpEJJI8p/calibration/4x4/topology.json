@@ -1,0 +1,13 @@
+{
+  "committees": 4,
+  "execution_nodes": 16,
+  "members": 4,
+  "order_pid": 19,
+  "order_quorum": 3,
+  "ordering": 4,
+  "protocol_nodes": 24,
+  "publisher_pid": 23,
+  "quorum": 3,
+  "storage": 3,
+  "storage_pid": 16
+}

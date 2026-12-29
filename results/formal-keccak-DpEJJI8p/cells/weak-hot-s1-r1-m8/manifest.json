@@ -1,0 +1,432 @@
+{
+  "cases": [
+    {
+      "FoliumContract": true,
+      "NativeChain": true,
+      "AccountPairs": 4096,
+      "SharedRanges": true,
+      "WorkerHosts": 8,
+      "Causal": true,
+      "TaskCapacity": 5000,
+      "ReplicaConfirmations": true,
+      "FoliumCommitArchive": true,
+      "FoliumAtProposal": true,
+      "SlotPeriodNS": 100000000,
+      "FoliumFollowers": 8,
+      "NonceRoutePrefix": true,
+      "CrossPercent": 100,
+      "HistorySpan": 30000,
+      "SenderNonce": true,
+      "Batch": 5000,
+      "Total": 30000,
+      "Inflight": 8,
+      "Rate": 75000,
+      "LinkBPS": 1000000000,
+      "StorageBPS": 25000000000,
+      "PropagationNS": 20000000,
+      "Pattern": "two-prefix",
+      "Cost": "p50",
+      "Retry": "retry",
+      "Grouping": "",
+      "OCState": true,
+      "Record": true,
+      "ResourceDetail": true,
+      "Offset": 90000,
+      "SealNS": 0,
+      "RetryDelayNS": 0,
+      "RetryCapNS": 0,
+      "SameSlotRelease": true,
+      "CPUFactor": 1
+    }
+  ],
+  "cells": 3,
+  "chain_service": [
+    {
+      "Bytes": 1641,
+      "NS": 64630055
+    },
+    {
+      "Bytes": 4713,
+      "NS": 59939811
+    },
+    {
+      "Bytes": 17001,
+      "NS": 56127545
+    },
+    {
+      "Bytes": 66155,
+      "NS": 53760711
+    },
+    {
+      "Bytes": 262763,
+      "NS": 43870464
+    },
+    {
+      "Bytes": 1049195,
+      "NS": 44724480
+    },
+    {
+      "Bytes": 2097771,
+      "NS": 49249988
+    },
+    {
+      "Bytes": 4194923,
+      "NS": 61632362
+    },
+    {
+      "Bytes": 8389227,
+      "NS": 70301215
+    }
+  ],
+  "dataset_sha256": "12297773f5f3e04e4631315d56a86001c43ba3ca001c3c84efcc923f06ca63bf",
+  "placement_costs": {
+    "LeafNS": 516.81834,
+    "ParentNS": 611.21368,
+    "DigestNSPerByte": 1.9745022236487693,
+    "WorkerOtherNSPerByte": 21.391733907954368,
+    "StoreOtherNSPerByte": 0.2233325127758221
+  },
+  "service_model": {
+    "Folium": {
+      "make_checkpoint": {
+        "p25": 3443127,
+        "p50": 3609928,
+        "p75": 3883691.5
+      },
+      "match_and_merge": {
+        "p25": 19935,
+        "p50": 21322,
+        "p75": 23227
+      },
+      "mpt_update_proof_and_sign": {
+        "p25": 39019523,
+        "p50": 40751413,
+        "p75": 46144193
+      },
+      "persist_and_sign": {
+        "p25": 3860861,
+        "p50": 4044556,
+        "p75": 4906685
+      },
+      "replica_verify_checkpoint": {
+        "p25": 2416523,
+        "p50": 2462153,
+        "p75": 2791563
+      },
+      "replica_verify_checkpoint_store": {
+        "p25": 8700380,
+        "p50": 8911550,
+        "p75": 9318357
+      },
+      "route_or_split": {
+        "p25": 1293295.5,
+        "p50": 1318727,
+        "p75": 1498309
+      },
+      "sign_commit": {
+        "p25": 18931.25,
+        "p50": 27848.5,
+        "p75": 36359.5
+      },
+      "sign_prepare": {
+        "p25": 16446,
+        "p50": 17902,
+        "p75": 21489
+      },
+      "sign_preprepare": {
+        "p25": 19160,
+        "p50": 19820,
+        "p75": 21083
+      },
+      "verify_commit": {
+        "p25": 42587.25,
+        "p50": 63549,
+        "p75": 82252.5
+      },
+      "verify_durable": {
+        "p25": 45173,
+        "p50": 61881,
+        "p75": 81839
+      },
+      "verify_prepare": {
+        "p25": 39670.25,
+        "p50": 55117.5,
+        "p75": 72214
+      },
+      "verify_preprepare": {
+        "p25": 38567,
+        "p50": 40176,
+        "p75": 41866
+      },
+      "verify_receipts_and_mpt": {
+        "p25": 6547515,
+        "p50": 6959620,
+        "p75": 7565787
+      },
+      "verify_root_confirmation": {
+        "p25": 133771.5,
+        "p50": 190228,
+        "p75": 263009
+      }
+    },
+    "Porygon": {
+      "assemble_certificate": {
+        "p25": 785.75,
+        "p50": 995.5,
+        "p75": 1166.5
+      },
+      "derive_plan": {
+        "p25": 256081.5,
+        "p50": 260660,
+        "p75": 266811.5
+      },
+      "execute_and_sign": {
+        "p25": 2752694.5,
+        "p50": 2820138,
+        "p75": 2993040
+      },
+      "make_checkpoint": {
+        "p25": 111530.5,
+        "p50": 113130,
+        "p75": 115775.5
+      },
+      "match_and_merge": {
+        "p25": 19921.5,
+        "p50": 20375,
+        "p75": 22340
+      },
+      "open_owner_proof": {
+        "p25": 1882,
+        "p50": 2148.5,
+        "p75": 2821.75
+      },
+      "open_snapshot": {
+        "p25": 51057.75,
+        "p50": 55695,
+        "p75": 70903
+      },
+      "owner_execute_update": {
+        "p25": 249344.75,
+        "p50": 254750,
+        "p75": 262662.25
+      },
+      "owner_execute_update_hot": {
+        "p25": 1783346.5,
+        "p50": 1814721.5,
+        "p75": 1854540
+      },
+      "persist_and_sign": {
+        "p25": 2980702,
+        "p50": 3049716,
+        "p75": 7866764
+      },
+      "propose_contents": {
+        "p25": 4514.5,
+        "p50": 44701.5,
+        "p75": 86500.75
+      },
+      "replica_verify_checkpoint": {
+        "p25": 1100376,
+        "p50": 1127030,
+        "p75": 1146790
+      },
+      "replica_verify_checkpoint_store": {
+        "p25": 4581598,
+        "p50": 4680267,
+        "p75": 4792874
+      },
+      "route_or_split": {
+        "p25": 1012704,
+        "p50": 1026040,
+        "p75": 1041232
+      },
+      "sign_commit": {
+        "p25": 15839.25,
+        "p50": 16201.5,
+        "p75": 17947
+      },
+      "sign_prepare": {
+        "p25": 15925.5,
+        "p50": 16231,
+        "p75": 16780.5
+      },
+      "sign_preprepare": {
+        "p25": 16615,
+        "p50": 17261,
+        "p75": 18006
+      },
+      "verify_commit": {
+        "p25": 34772.75,
+        "p50": 36033.5,
+        "p75": 41425.75
+      },
+      "verify_durable": {
+        "p25": 36429,
+        "p50": 43785,
+        "p75": 60095
+      },
+      "verify_owner_proof": {
+        "p25": 228072.5,
+        "p50": 235679,
+        "p75": 261317.25
+      },
+      "verify_owner_result": {
+        "p25": 36231.75,
+        "p50": 37792.5,
+        "p75": 39265.75
+      },
+      "verify_prepare": {
+        "p25": 35007.5,
+        "p50": 36371.5,
+        "p75": 38965.75
+      },
+      "verify_preprepare": {
+        "p25": 35205.5,
+        "p50": 36609,
+        "p75": 38169.5
+      },
+      "verify_root_confirmation": {
+        "p25": 104803,
+        "p50": 108531,
+        "p75": 137024
+      },
+      "verify_slot_contents_confirm_update_list": {
+        "p25": 1018383.75,
+        "p50": 1036159.5,
+        "p75": 1053776
+      },
+      "verify_slot_contents_order_input": {
+        "p25": 848759,
+        "p50": 862762.5,
+        "p75": 882278.75
+      },
+      "verify_vote": {
+        "p25": 35459,
+        "p50": 36234,
+        "p75": 38316.75
+      },
+      "verify_witness": {
+        "p25": 35403.25,
+        "p50": 36071.5,
+        "p75": 37701.75
+      },
+      "witness": {
+        "p25": 20715.25,
+        "p50": 20959,
+        "p75": 21416.25
+      }
+    },
+    "ours": {
+      "assemble_certificate": {
+        "p25": 889.5,
+        "p50": 2076,
+        "p75": 2888.25
+      },
+      "derive_plan": {
+        "p25": 292537,
+        "p50": 295424,
+        "p75": 303163
+      },
+      "execute_and_sign": {
+        "p25": 2804317.25,
+        "p50": 3014753.5,
+        "p75": 3140849
+      },
+      "make_checkpoint": {
+        "p25": 112380.5,
+        "p50": 254660,
+        "p75": 415816.5
+      },
+      "open_snapshot": {
+        "p25": 49199.25,
+        "p50": 52998.5,
+        "p75": 57613.5
+      },
+      "persist_and_sign": {
+        "p25": 3020707,
+        "p50": 3260652,
+        "p75": 7761892
+      },
+      "propose_contents": {
+        "p25": 4498,
+        "p50": 4587,
+        "p75": 4733
+      },
+      "replica_verify_checkpoint": {
+        "p25": 3889707.75,
+        "p50": 4088080,
+        "p75": 4647204.5
+      },
+      "replica_verify_checkpoint_store": {
+        "p25": 3953143.25,
+        "p50": 4466130.5,
+        "p75": 4934709.5
+      },
+      "sign_commit": {
+        "p25": 15851.75,
+        "p50": 16169,
+        "p75": 16457.25
+      },
+      "sign_prepare": {
+        "p25": 16007.5,
+        "p50": 16409.5,
+        "p75": 17181.5
+      },
+      "sign_preprepare": {
+        "p25": 16792,
+        "p50": 17338.5,
+        "p75": 19270
+      },
+      "verify_and_install": {
+        "p25": 3272901,
+        "p50": 3810437,
+        "p75": 4526198
+      },
+      "verify_commit": {
+        "p25": 34857.5,
+        "p50": 35662,
+        "p75": 37236.75
+      },
+      "verify_durable": {
+        "p25": 37806,
+        "p50": 40369,
+        "p75": 43402
+      },
+      "verify_prepare": {
+        "p25": 34907.25,
+        "p50": 35848.5,
+        "p75": 37576.25
+      },
+      "verify_preprepare": {
+        "p25": 36221.75,
+        "p50": 38571.5,
+        "p75": 42314.5
+      },
+      "verify_root_confirmation": {
+        "p25": 104162.25,
+        "p50": 108235.5,
+        "p75": 111534.25
+      },
+      "verify_slot_contents_order_input": {
+        "p25": 857920.25,
+        "p50": 874841,
+        "p75": 897673.5
+      },
+      "verify_vote": {
+        "p25": 35572.5,
+        "p50": 37237.5,
+        "p75": 38353.5
+      },
+      "verify_witness": {
+        "p25": 36061,
+        "p50": 37539,
+        "p75": 40761.75
+      },
+      "witness": {
+        "p25": 20929,
+        "p50": 21323,
+        "p75": 23209
+      }
+    }
+  }
+}

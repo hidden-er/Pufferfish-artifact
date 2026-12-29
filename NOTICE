@@ -1,0 +1,86 @@
+Pufferfish research artifact
+Copyright (c) 2026 The Pufferfish Authors
+
+The MIT License covers the authors' original material. Third-party
+software and data retain their own terms.
+
+BlockEmulator
+-------------
+
+The data preparation script downloads the files needed from the
+BlockEmulator repository at the revision below. Temporary Go build
+overlays apply Keccak-256 to account, transaction, block-header and PBFT
+request digests. The native experiments also use overlays to instrument
+execution and publication. The source files in the cache remain unchanged.
+
+Repository  https://github.com/HuangLab-SYSU/block-emulator
+Revision    ef9d18024179f6949a655e76a1e5cf60d9fbc1e4
+License     MIT, reproduced at the end of this notice
+
+Ethereum transaction trace
+--------------------------
+
+BlockEmulator selected 300,000 historical Ethereum transactions from
+XBlock-ETH for selectedTxs_300K.csv. The scripts retrieve this selection
+from the same revision of BlockEmulator and verify the file with SHA-256.
+The results directory contains experiment records. The input CSV is
+downloaded separately.
+
+SHA-256  12297773f5f3e04e4631315d56a86001c43ba3ca001c3c84efcc923f06ca63bf
+
+The cited dataset materials do not specify a separate data license.
+Consult the data provider about permitted uses and redistribution.
+
+Dataset     https://xblock.pro/xblock-eth.html
+Selection   https://github.com/HuangLab-SYSU/block-emulator/blob/ef9d18024179f6949a655e76a1e5cf60d9fbc1e4/docs/FAQ.md
+
+Software dependencies
+---------------------
+
+The benchmark imports the following Go libraries. The module versions
+and checksums, including indirect dependencies, are recorded in
+benchmark/go.mod and benchmark/go.sum.
+
+* go-ethereum v1.11.6, library packages, GNU Lesser General Public
+  License v3.0. See the individual source headers for their terms.
+  https://github.com/ethereum/go-ethereum/blob/v1.11.6/COPYING.LESSER
+
+* golang.org/x/crypto v0.1.0, sha3, BSD 3-Clause License.
+  Copyright (c) 2009 The Go Authors. All rights reserved.
+  https://github.com/golang/crypto/blob/v0.1.0/LICENSE
+
+The Python tools use the following packages for specific workflows.
+
+* PyCryptodome supplies Crypto.Hash.keccak. Its licensing notice covers
+  public-domain code, BSD 2-Clause code and component-specific terms.
+  https://github.com/Legrandin/pycryptodome/blob/master/LICENSE.rst
+
+* Matplotlib is optional for the archived figure.py and result_figures.py
+  utilities. The paper data generator in analysis/plots.py uses the
+  Python standard library. See the Matplotlib License Agreement.
+  https://matplotlib.org/stable/project/license.html
+
+BlockEmulator license
+---------------------
+
+MIT License
+
+Copyright (c) 2023 HuangLab-SYSU
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -1,0 +1,22 @@
+{
+  "segments": 3,
+  "windows": 6,
+  "jobs": 246,
+  "observations": 504,
+  "serial_input_classes": 72,
+  "all_three": 66,
+  "serial_observations": 504,
+  "serial_accounts_checked": 8697556,
+  "tx_replayed": 26351208,
+  "pufferfish_windows": 1170,
+  "folium_windows": 972,
+  "porygon_windows": 3193,
+  "publication_roots_checked": 5335,
+  "weak_observations": 324,
+  "root_mismatches": 0,
+  "nonce_inversions": 0,
+  "matched_pairs": 27,
+  "micro_pairs": 1080,
+  "native_deployments": 9,
+  "native_recoveries": 144
+}

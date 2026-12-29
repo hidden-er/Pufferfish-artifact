@@ -1,0 +1,3 @@
+benchmark/** -text
+results/** -text
+Makefile text eol=lf

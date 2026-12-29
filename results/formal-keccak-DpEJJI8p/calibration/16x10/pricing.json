@@ -1,0 +1,12 @@
+{
+  "Committees": 16,
+  "Members": 10,
+  "HashAlgorithm": "Keccak-256",
+  "Costs": {
+    "LeafNS": 516.81834,
+    "ParentNS": 611.21368,
+    "DigestNSPerByte": 1.9745022236487693,
+    "WorkerOtherNSPerByte": 21.391733907954368,
+    "StoreOtherNSPerByte": 0.2233325127758221
+  }
+}

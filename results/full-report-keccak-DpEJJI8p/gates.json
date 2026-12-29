@@ -1,0 +1,19 @@
+{
+  "q10000": {
+    "zero_edge_plans_matched": 54,
+    "serial_matches": 54,
+    "edge_bytes": 0,
+    "level_II_source": "full-report"
+  },
+  "q2000": {
+    "serial_matches": 54,
+    "wins": 9,
+    "monotone": true,
+    "traffic_reduction": 0.9771433983499125,
+    "mean_search_ms": 12.0420491,
+    "median_search_ms": 12.115382933333333,
+    "median_run_policies": {
+      "waves": 18
+    }
+  }
+}
